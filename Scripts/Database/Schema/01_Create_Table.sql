@@ -1,0 +1,9 @@
+CREATE TABLE dbo.Requests (
+	Id INT PRIMARY KEY IDENTITY(1,1),
+	FirstName NVARCHAR(50) NOT NULL,
+	LastName NVARCHAR(50) NOT NULL,
+	Department NVARCHAR(100) NOT NULL,
+	Request NVARCHAR(500) NOT NULL,
+	Status BIT NOT NULL DEFAULT 0,
+	TimeRequested DateTime NOT NULL
+);

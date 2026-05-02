@@ -1,0 +1,36 @@
+# Build results
+bin/
+obj/
+*.dll
+*.exe
+*.pdb
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.sln.docstates
+
+# Visual Studio Code
+.vscode/
+*.code-workspace
+
+# IDE
+.idea/
+*.swp
+*.swo
+
+# Dependencies
+node_modules/
+package-lock.json
+
+# Environment and Configuration
+appsettings.*.json
+*.env
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

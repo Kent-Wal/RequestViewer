@@ -1,0 +1,80 @@
+﻿@using System.Linq
+@model List<Request>
+
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center mt-5">
+    <h1 class="display-4">Internal Employee Requests</h1>
+
+
+    <div class="d-flex flex-column gap-3 mt-5 align-items-center">
+        <a class="btn btn-primary btn-lg" asp-controller="Home" asp-action="Index" asp-route-createReq="true">Create Request</a>
+
+        <a class="btn btn-secondary btn-lg" asp-controller="Home" asp-action="Index" asp-route-loadReq="true">Load Requests</a>
+    </div>
+
+</div>
+
+@if (ViewData["ShowCreateForm"] != null && (bool)ViewData["ShowCreateForm"])
+{
+    <div class="container mt-5">
+        <form asp-controller="Home" asp-action="CreateRequest" method="post">
+            <div class="mb-3">
+                <label for="FirstName" class="form-label">First Name</label>
+                <input type="text" class="form-control" id="FirstName" name="FirstName" required/>
+            </div>
+
+            <div class="mb-3">
+                <label for="LastName" class="form-label">Last Name</label>
+                <input type="text" class="form-control" id="LastName" name="LastName" required />
+            </div>
+
+            <div class="mb-3">
+                <label for="Department" class="form-label">Department</label>
+                <input type="text" class="form-control" id="Department" name="Department" required />
+            </div>
+
+            <div class="mb-3">
+                <label for="RequestDescription" class="form-label">Request Description</label>
+                <textarea class="form-control" id="RequestDescription" name="RequestDescription" rows="4" required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-success">Submit</button>
+        </form>
+    </div>
+}
+
+@if (ViewData["ShowTable"] != null && (bool)ViewData["ShowTable"] && Model?.Any() == true)
+{
+    <div class="container mt-5">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>Deparement</th>
+                    <th>Description</th>
+                    <th>Status</th>
+                    <th>Time Requested</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var request in Model)
+                {
+                    <tr>
+                        <td>@request.Id</td>
+                        <td>@request.FirstName</td>
+                        <td>@request.LastName</td>
+                        <td>@request.Department</td>
+                        <td>@request.RequestDescription</td>
+                        <td>@request.Status</td>
+                        <td>@request.TimeRequested</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
